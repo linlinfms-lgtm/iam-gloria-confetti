@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0E17" media="(prefers-color-scheme: dark)" />
+  <title>I AM GLORIA · 邓紫棋巡演彩带收集图鉴</title>
+  <link rel="icon" href="./app.ico" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- 柔和静态四色环境光晕层（不晃动，避免眩晕） -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-blue"></div>
+    <div class="ambient-orb orb-pink"></div>
+    <div class="ambient-orb orb-purple"></div>
+    <div class="ambient-orb orb-silver"></div>
+  </div>
+
+  <!-- 顶部悬浮液态玻璃导航栏（Functional Layer） -->
+  <header class="floating-topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <path d="M14 23.5 L6.2 15.2 C4.1 12.9 4.8 8.7 8.1 7.8 C10.6 7.1 12.7 8.5 14 10.5 C15.3 8.5 17.4 7.1 19.9 7.8 C23.2 8.7 23.9 12.9 21.8 15.2 Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M14 3.5 V6 M7 4.8 L8.4 6.6 M21 4.8 L19.6 6.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">I AM GLORIA</h1>
+          <p class="brand-subtitle">巡演彩带收集图鉴</p>
+        </div>
+      </div>
+
+      <!-- 视图切换 Segmented Control（带物理弹簧滑块） -->
+      <nav class="segmented-control" role="tablist" aria-label="视图切换" id="viewSwitcher">
+        <div class="segmented-thumb" id="segmentedThumb" aria-hidden="true"></div>
+        <button type="button" class="segmented-btn is-active" role="tab" aria-selected="true" data-view="grouped" id="tabGrouped">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <rect x="2.5" y="3" width="6.5" height="6" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="11" y="3" width="6.5" height="6" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="2.5" y="11" width="15" height="6" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span>分类图鉴</span>
+        </button>
+        <button type="button" class="segmented-btn" role="tab" aria-selected="false" data-view="wall" id="tabWall">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <rect x="2.5" y="3" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="8" y="3" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="13.5" y="3" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="2.5" y="8.5" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="8" y="8.5" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="13.5" y="8.5" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="2.5" y="14" width="4" height="3.2" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="8" y="14" width="4" height="3.2" rx="1" stroke="currentColor" stroke-width="1.5"/>
+            <rect x="13.5" y="14" width="4" height="3.2" rx="1" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span>7×6 陈列墙</span>
+        </button>
+      </nav>
+
+      <!-- 快捷工具操作组 -->
+      <div class="topbar-actions">
+        <button type="button" class="glass-btn btn-prominent" id="btnOpenPoster" title="一键生成高清图鉴截图">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M3.5 7.2A2 2 0 0 1 5.5 5.2H6.8L7.9 3.7A1.2 1.2 0 0 1 8.9 3.2H11.1A1.2 1.2 0 0 1 12.1 3.7L13.2 5.2H14.5A2 2 0 0 1 16.5 7.2V14.3A2 2 0 0 1 14.5 16.3H5.5A2 2 0 0 1 3.5 14.3V7.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="10" cy="10.6" r="2.7" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span class="btn-label">图鉴截图</span>
+        </button>
+        <button type="button" class="glass-btn btn-icon-label" id="btnOpenTrade" title="生成换彩带文案">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M13 3.5H6.5A2 2 0 0 0 4.5 5.5V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="7.5" y="6.5" width="8.5" height="10" rx="2" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span class="btn-label-desktop">换彩带文案</span>
+        </button>
+        <button type="button" class="glass-btn btn-icon-label" id="btnOpenAdd" aria-label="新增自定义彩带" title="新增自定义彩带">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M10 4.5V15.5M4.5 10H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="btn-label-desktop">新增</span>
+        </button>
+        <button type="button" class="glass-btn btn-icon-only" id="btnOpenBackup" aria-label="数据备份与导入" title="数据备份与导入">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M10 3.5V12M10 12L6.8 8.8M10 12L13.2 8.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 13.5V15A1.5 1.5 0 0 0 5.5 16.5H14.5A1.5 1.5 0 0 0 16 15V13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主内容区（Content Layer） -->
+  <main class="app-main" id="appMain">
+    <!-- 1. 顶部实时总览看板 -->
+    <section class="overview-section" aria-label="收集总览看板">
+      <div class="kpi-grid">
+        <!-- 主进度大卡 -->
+        <article class="kpi-card kpi-primary">
+          <div class="kpi-top-row">
+            <div>
+              <span class="kpi-eyebrow">图鉴集齐进度</span>
+              <div class="kpi-hero-line">
+                <strong class="kpi-number" id="kpiCollected">0</strong>
+                <span class="kpi-divider">/</span>
+                <span class="kpi-total" id="kpiTotal">42</span>
+                <span class="kpi-unit">款</span>
+              </div>
+            </div>
+            <div class="kpi-percent-pill" id="kpiPercent">0%</div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallProgressBar">
+            <div class="progress-fill" id="overallProgressFill" style="width: 0%"></div>
+          </div>
+          <p class="kpi-footnote" id="kpiSummaryHint">开启你的《I AM GLORIA》巡演彩带收集之旅</p>
+        </article>
+
+        <!-- 累计持有总张数 -->
+        <article class="kpi-card kpi-stat">
+          <span class="kpi-eyebrow">累计持有总张数</span>
+          <div class="kpi-hero-line">
+            <strong class="kpi-number" id="kpiTotalPieces">0</strong>
+            <span class="kpi-unit">张</span>
+          </div>
+          <p class="kpi-footnote">含同款多张收藏</p>
+        </article>
+
+        <!-- 多余可换总张数 -->
+        <article class="kpi-card kpi-stat kpi-tradeable">
+          <span class="kpi-eyebrow">多余可换总张数</span>
+          <div class="kpi-hero-line">
+            <strong class="kpi-number" id="kpiTradeable">0</strong>
+            <span class="kpi-unit">张</span>
+          </div>
+          <p class="kpi-footnote" id="kpiTradeableKinds">0 款有余量可换</p>
+        </article>
+      </div>
+
+      <!-- 四色进度胶囊（点击可快捷筛选对应颜色） -->
+      <div class="color-capsules" id="colorCapsules" aria-label="按彩带颜色统计进度"></div>
+    </section>
+
+    <!-- 2. 悬浮筛选与搜索栏（在分类视图和陈列墙视图均可使用，按需提示） -->
+    <section class="filter-bar-wrap" id="filterBarWrap" aria-label="筛选与搜索">
+      <div class="filter-bar">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <circle cx="9.2" cy="9.2" r="5.7" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M13.6 13.6L17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜索城市（中/英文）、图案或备注…"
+            autocomplete="off"
+            aria-label="搜索彩带"
+          />
+          <button type="button" class="search-clear" id="btnClearSearch" aria-label="清空搜索" hidden>
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none">
+              <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="filter-chips-row">
+          <div class="chip-group" role="group" aria-label="按颜色筛选" id="colorFilterGroup">
+            <button type="button" class="filter-chip is-active" data-color="all">全部色系</button>
+            <button type="button" class="filter-chip" data-color="blue"><i class="dot dot-blue"></i>霓虹蓝</button>
+            <button type="button" class="filter-chip" data-color="silver"><i class="dot dot-silver"></i>珍珠银白</button>
+            <button type="button" class="filter-chip" data-color="pink"><i class="dot dot-pink"></i>樱花粉</button>
+            <button type="button" class="filter-chip" data-color="purple"><i class="dot dot-purple"></i>星光紫</button>
+          </div>
+
+          <div class="chip-divider" aria-hidden="true"></div>
+
+          <div class="chip-group" role="group" aria-label="按收集状态筛选" id="statusFilterGroup">
+            <button type="button" class="filter-chip is-active" data-status="all">全部状态</button>
+            <button type="button" class="filter-chip" data-status="missing">未收集</button>
+            <button type="button" class="filter-chip" data-status="collected">已收集</button>
+            <button type="button" class="filter-chip" data-status="tradeable">多张可换</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-meta-row" id="filterMetaRow" hidden>
+        <span id="filterResultCount"></span>
+        <button type="button" class="text-link-btn" id="btnResetFilters">清除全部筛选</button>
+      </div>
+    </section>
+
+    <!-- 3A. 视图 A：图案与颜色分类视图（默认） -->
+    <section class="view-panel" id="viewGrouped" role="tabpanel" aria-labelledby="tabGrouped">
+      <!-- 图案与特别纪念款分区 -->
+      <div class="catalog-section" id="specialSection">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">图案与特别纪念款</h2>
+            <p class="section-desc">按相同图案自动聚合，一眼对照不同配色版本</p>
+          </div>
+          <span class="section-counter" id="specialCounter">0 / 16</span>
+        </div>
+        <div class="pattern-groups-grid" id="patternGroupsContainer"></div>
+      </div>
+
+      <!-- 城市限定感谢款分区 -->
+      <div class="catalog-section" id="citySection">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">城市限定感谢款</h2>
+            <p class="section-desc">THANK YOU [CITY] / 谢谢[城市] · 巡演纪念蓝色限定</p>
+          </div>
+          <span class="section-counter" id="cityCounter">0 / 26</span>
+        </div>
+        <div class="city-grid" id="cityGridContainer"></div>
+      </div>
+
+      <!-- 空筛选结果提示 -->
+      <div class="empty-state" id="groupedEmptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">✦</div>
+        <h3>没有找到匹配的彩带</h3>
+        <p>试试更换搜索关键词或清除颜色/状态筛选</p>
+        <button type="button" class="glass-btn" id="btnEmptyReset">重置筛选条件</button>
+      </div>
+    </section>
+
+    <!-- 3B. 视图 B：7×6 图鉴陈列墙视图 -->
+    <section class="view-panel" id="viewWall" role="tabpanel" aria-labelledby="tabWall" hidden>
+      <div class="wall-header">
+        <div>
+          <h2 class="section-title">7×6 图鉴陈列墙</h2>
+          <p class="section-desc">严格还原 7 行 × 6 列标准图鉴坐标，点击任意格即可快速调整数量或记录来源</p>
+        </div>
+        <div class="wall-legend" aria-label="图例">
+          <span class="legend-item"><i class="legend-swatch is-missing"></i>未收集</span>
+          <span class="legend-item"><i class="legend-swatch is-collected"></i>已收集</span>
+          <span class="legend-item"><i class="legend-swatch is-tradeable"></i>多张可换</span>
+        </div>
+      </div>
+
+      <div class="wall-frame">
+        <div class="wall-grid" id="wallGridContainer" aria-label="7行6列彩带图鉴网格"></div>
+      </div>
+
+      <!-- 如有超出 42 款的自定义彩带，在陈列墙下方优雅展示 -->
+      <div class="custom-wall-section" id="customWallSection" hidden>
+        <div class="section-header">
+          <div>
+            <h3 class="section-title">扩展自定义彩带</h3>
+            <p class="section-desc">42 款标准图鉴之外新增的特别场次或限定彩带</p>
+          </div>
+        </div>
+        <div class="wall-custom-grid" id="customWallGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚极简声明 -->
+  <footer class="app-footer">
+    <span>本地自动保存（localStorage）· I AM GLORIA 巡演彩带图鉴</span>
+  </footer>
+
+  <!-- ==================== 液态玻璃模态 Sheet 层 ==================== -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+
+  <!-- Sheet 1: 单款彩带详情 / 数量调节 / 来源与备注编辑 -->
+  <div class="glass-sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="detailSheetTitle" hidden>
+    <div class="sheet-grabber-area" data-sheet-drag="detailSheet">
+      <div class="sheet-grabber"></div>
+    </div>
+    <div class="sheet-header">
+      <div>
+        <div class="sheet-badges" id="detailBadges"></div>
+        <h2 class="sheet-title" id="detailSheetTitle">彩带详情</h2>
+        <p class="sheet-subtitle" id="detailSheetSubtitle"></p>
+      </div>
+      <button type="button" class="sheet-close-btn" data-close-sheet aria-label="关闭弹窗">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+          <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sheet-body">
+      <!-- 大尺寸彩带真实照片预览 -->
+      <div class="detail-ribbon-stage" id="detailRibbonStage"></div>
+      <div class="detail-photo-actions">
+        <button type="button" class="photo-action-btn" id="btnRestorePhoto" hidden>恢复图鉴原图</button>
+        <label class="photo-action-btn">
+          <span>替换我的实拍图</span>
+          <input type="file" id="detailPhotoInput" accept="image/*" hidden />
+        </label>
+      </div>
+
+      <!-- 数量控制台 -->
+      <div class="detail-qty-panel">
+        <div class="detail-qty-info">
+          <span class="field-label">当前持有数量</span>
+          <span class="detail-status-pill" id="detailStatusPill">未收集</span>
+        </div>
+        <div class="detail-stepper-row">
+          <button type="button" class="stepper-btn stepper-lg" id="detailMinus" aria-label="减少 1 张">−</button>
+          <input type="number" min="0" step="1" inputmode="numeric" class="qty-input-lg" id="detailQtyInput" aria-label="持有数量" />
+          <button type="button" class="stepper-btn stepper-lg" id="detailPlus" aria-label="增加 1 张">+</button>
+        </div>
+        <div class="quick-qty-row" role="group" aria-label="快捷设定数量">
+          <button type="button" class="quick-pill" data-quick-qty="0">归零 (0)</button>
+          <button type="button" class="quick-pill" data-quick-qty="1">已收 (1)</button>
+          <button type="button" class="quick-pill" data-quick-qty="2">可换 (2)</button>
+          <button type="button" class="quick-pill" data-quick-qty="3">多张 (3)</button>
+        </div>
+      </div>
+
+      <!-- 来源与备注表单 -->
+      <div class="form-group">
+        <label class="field-label">快捷来源标签</label>
+        <div class="preset-tags" id="sourcePresetTags"></div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="field-label" for="detailSourceInput">来源 / 场次</label>
+          <input type="text" id="detailSourceInput" class="glass-input" placeholder="如：深圳站内场自捡、小红书置换" maxlength="80" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="detailConditionInput">品相说明</label>
+          <input type="text" id="detailConditionInput" class="glass-input" placeholder="如：全品无折痕、轻微折痕、已塑封" maxlength="60" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="detailNoteInput">补充备注</label>
+        <textarea id="detailNoteInput" class="glass-textarea" rows="3" placeholder="记录换彩带对象、保存位置、日期或纪念心情…" maxlength="300"></textarea>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <button type="button" class="glass-btn btn-danger-ghost" id="btnDeleteCustom" hidden>删除此自定义款</button>
+      <div class="sheet-footer-right">
+        <button type="button" class="glass-btn btn-prominent" id="btnSaveDetail">完成并保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet 2: 一键复制换彩带文案 -->
+  <div class="glass-sheet" id="tradeSheet" role="dialog" aria-modal="true" aria-labelledby="tradeSheetTitle" hidden>
+    <div class="sheet-grabber-area" data-sheet-drag="tradeSheet">
+      <div class="sheet-grabber"></div>
+    </div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title" id="tradeSheetTitle">换彩带文案生成器</h2>
+        <p class="sheet-subtitle">实时根据你的收藏生成，可直接发小红书 / 微博 / 粉丝群</p>
+      </div>
+      <button type="button" class="sheet-close-btn" data-close-sheet aria-label="关闭弹窗">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+          <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="trade-options">
+        <label class="toggle-chip">
+          <input type="checkbox" id="optIncludeProgress" checked />
+          <span>附带收集进度</span>
+        </label>
+        <label class="toggle-chip">
+          <input type="checkbox" id="optIncludeNotes" />
+          <span>附带品相/备注</span>
+        </label>
+        <label class="toggle-chip">
+          <input type="checkbox" id="optCompactMissing" checked />
+          <span>城市欠缺紧凑排版</span>
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="tradeTextOutput">预览文案（可直接微调）</label>
+        <textarea id="tradeTextOutput" class="glass-textarea trade-textarea" rows="11" spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <span class="sheet-hint" id="tradeStatsSummary"></span>
+      <div class="sheet-footer-right">
+        <button type="button" class="glass-btn btn-prominent" id="btnCopyTradeText">一键复制文案</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet 3: 新增自定义彩带 -->
+  <div class="glass-sheet" id="addSheet" role="dialog" aria-modal="true" aria-labelledby="addSheetTitle" hidden>
+    <div class="sheet-grabber-area" data-sheet-drag="addSheet">
+      <div class="sheet-grabber"></div>
+    </div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title" id="addSheetTitle">新增自定义彩带</h2>
+        <p class="sheet-subtitle">添加 42 款以外的新城市巡演站、特别纪念款或安可彩带</p>
+      </div>
+      <button type="button" class="sheet-close-btn" data-close-sheet aria-label="关闭弹窗">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+          <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <form id="addConfettiForm" class="sheet-body">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="field-label" for="addName">彩带名称 *</label>
+          <input type="text" id="addName" class="glass-input" required placeholder="如：上海、香港跨年限定" maxlength="40" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="addEnName">英文名 / 副标题</label>
+          <input type="text" id="addEnName" class="glass-input" placeholder="如：SHANGHAI 或 SPECIAL" maxlength="40" />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="field-label" for="addCategory">所属分类</label>
+          <select id="addCategory" class="glass-select">
+            <option value="city">城市限定感谢款</option>
+            <option value="special">图案与特别纪念款</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="addVariant">版本/印色说明</label>
+          <input type="text" id="addVariant" class="glass-input" placeholder="如：蓝色、银白·烫金印" maxlength="24" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">主色系</label>
+        <div class="color-radio-group" id="addColorGroup">
+          <label class="color-radio">
+            <input type="radio" name="addColor" value="blue" checked />
+            <span><i class="dot dot-blue"></i>霓虹蓝</span>
+          </label>
+          <label class="color-radio">
+            <input type="radio" name="addColor" value="silver" />
+            <span><i class="dot dot-silver"></i>珍珠银白</span>
+          </label>
+          <label class="color-radio">
+            <input type="radio" name="addColor" value="pink" />
+            <span><i class="dot dot-pink"></i>樱花粉</span>
+          </label>
+          <label class="color-radio">
+            <input type="radio" name="addColor" value="purple" />
+            <span><i class="dot dot-purple"></i>星光紫</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="field-label" for="addCount">初始持有数量</label>
+          <input type="number" id="addCount" class="glass-input" min="0" step="1" value="1" inputmode="numeric" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="addSource">来源 / 备注</label>
+          <input type="text" id="addSource" class="glass-input" placeholder="选填，如：上海站现场捡到" maxlength="80" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="addPhotoInput">彩带实拍照片（选填）</label>
+        <input type="file" id="addPhotoInput" class="glass-input" accept="image/*" />
+      </div>
+    </form>
+
+    <div class="sheet-footer">
+      <button type="button" class="glass-btn" data-close-sheet>取消</button>
+      <div class="sheet-footer-right">
+        <button type="submit" form="addConfettiForm" class="glass-btn btn-prominent">添加到图鉴</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet 4: 数据备份与恢复 -->
+  <div class="glass-sheet" id="backupSheet" role="dialog" aria-modal="true" aria-labelledby="backupSheetTitle" hidden>
+    <div class="sheet-grabber-area" data-sheet-drag="backupSheet">
+      <div class="sheet-grabber"></div>
+    </div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title" id="backupSheetTitle">数据备份与管理</h2>
+        <p class="sheet-subtitle">所有记录均实时保存在当前浏览器，导出 JSON 可跨设备迁移</p>
+      </div>
+      <button type="button" class="sheet-close-btn" data-close-sheet aria-label="关闭弹窗">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+          <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sheet-body">
+      <div class="backup-cards">
+        <div class="backup-card">
+          <div>
+            <h3>导出 JSON 备份文件</h3>
+            <p>保存当前全部彩带数量、来源备注与自定义款，换手机或清缓存前建议备份。</p>
+          </div>
+          <button type="button" class="glass-btn btn-prominent" id="btnExportJson">导出备份</button>
+        </div>
+
+        <div class="backup-card">
+          <div>
+            <h3>导入 JSON 恢复数据</h3>
+            <p>选择之前导出的 <code>.json</code> 备份文件，立即恢复所有记录与自定义彩带。</p>
+          </div>
+          <label class="glass-btn file-upload-btn">
+            <span>选择文件导入</span>
+            <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+          </label>
+        </div>
+
+        <div class="backup-card backup-card-danger">
+          <div>
+            <h3>清空所有收集记录</h3>
+            <p>将全部彩带数量归零并清空来源/备注，操作后可立即点击撤销恢复。</p>
+            <label class="toggle-chip" style="margin-top:8px;">
+              <input type="checkbox" id="optResetRemoveCustom" />
+              <span>同时移除自定义彩带</span>
+            </label>
+          </div>
+          <button type="button" class="glass-btn btn-danger-ghost" id="btnResetAll">重置记录</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sheet 5: 一键生成图鉴高清截图 / 晒图海报 -->
+  <div class="glass-sheet glass-sheet-wide" id="posterSheet" role="dialog" aria-modal="true" aria-labelledby="posterSheetTitle" hidden>
+    <div class="sheet-grabber-area" data-sheet-drag="posterSheet">
+      <div class="sheet-grabber"></div>
+    </div>
+    <div class="sheet-header">
+      <div>
+        <h2 class="sheet-title" id="posterSheetTitle">图鉴高清截图导出</h2>
+        <p class="sheet-subtitle">生成 2× 超清晒图/换彩带海报，可直接保存 PNG、复制发群或纯净全屏截图</p>
+      </div>
+      <button type="button" class="sheet-close-btn" data-close-sheet aria-label="关闭弹窗">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+          <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="sheet-body">
+      <!-- 模式与风格选项 -->
+      <div class="poster-controls">
+        <div class="chip-group" role="group" aria-label="截图模板" id="posterModeGroup">
+          <button type="button" class="filter-chip is-active" data-poster-mode="wall">7×6 全图鉴墙</button>
+          <button type="button" class="filter-chip" data-poster-mode="trade">可换 / 欠缺对比图</button>
+          <button type="button" class="filter-chip" data-poster-mode="collected">仅晒已收集</button>
+        </div>
+
+        <div class="poster-subcontrols">
+          <div class="chip-group" role="group" aria-label="海报主题" id="posterThemeGroup">
+            <button type="button" class="filter-chip is-active" data-poster-theme="light">珠光浅色</button>
+            <button type="button" class="filter-chip" data-poster-theme="dark">星夜深色</button>
+          </div>
+          <label class="toggle-chip">
+            <input type="checkbox" id="optPosterTradeList" checked />
+            <span>底部附可换/欠缺清单</span>
+          </label>
+          <input type="text" id="posterWatermarkInput" class="glass-input poster-watermark-input" placeholder="可选昵称水印（如 @棋士名字）" maxlength="28" />
+        </div>
+      </div>
+
+      <!-- 高清海报实时预览区 -->
+      <div class="poster-preview-stage" id="posterPreviewStage">
+        <div class="poster-loading" id="posterLoading" hidden>正在渲染高清图鉴海报…</div>
+        <img id="posterPreviewImg" class="poster-preview-img" alt="图鉴高清截图预览" hidden />
+        <div class="poster-fallback-tip" id="posterFallbackTip" hidden>
+          当前为本地离线打开模式，可直接点击下方「纯净全屏截图」使用系统或手机截屏。
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-footer poster-footer">
+      <button type="button" class="glass-btn" id="btnOpenCleanShot">纯净全屏截图</button>
+      <div class="sheet-footer-right">
+        <button type="button" class="glass-btn" id="btnCopyPosterImg">复制图片</button>
+        <button type="button" class="glass-btn btn-prominent" id="btnDownloadPoster">保存高清 PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 纯净全屏截图展示层（隐藏所有工具栏干扰，一键手动截屏或手机长按保存） -->
+  <div class="clean-shot-overlay" id="cleanShotOverlay" hidden>
+    <div class="clean-shot-toolbar">
+      <span class="clean-shot-tip">纯净截图模式 · 可直接截屏或长按保存图片</span>
+      <button type="button" class="glass-btn btn-prominent" id="btnExitCleanShot">退出预览</button>
+    </div>
+    <div class="clean-shot-stage" id="cleanShotStage"></div>
+  </div>
+
+  <!-- 轻盈浮动提示 Toast（支持撤销） -->
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
