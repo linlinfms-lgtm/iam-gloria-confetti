@@ -1,0 +1,27 @@
+# 个人收集数据备份（防止隐私泄露）
+my-collection-backup.json
+initial-backup.js
+*backup*.json
+gem-gloria-confetti-*.json
+
+# 本地开发与 Windows 桌面启动器（只忽略根目录，避免误伤 android/gradlew.bat）
+/serve.js
+/*.bat
+/*.vbs
+/*.lnk
+
+# 系统与编辑器缓存
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 依赖与本地产物（android/ 原生工程会提交进仓库，其 build 产物由 android/.gitignore 排除）
+node_modules/
+www/
+dist-apk/
+.gradle/
+local.properties
+*.keystore
+*.jks

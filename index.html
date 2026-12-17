@@ -6,6 +6,14 @@
   <meta name="theme-color" content="#F4F6FA" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0B0E17" media="(prefers-color-scheme: dark)" />
   <title>I AM GLORIA · 邓紫棋巡演彩带收集图鉴</title>
+  <meta name="description" content="邓紫棋《I AM GLORIA》巡演彩带收集与置换管理图鉴：记录已收集款数、重复可换数量与场次备注，支持离线使用与本地备份。" />
+  <!-- PWA：添加到主屏幕后可全屏、离线使用 -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="彩带图鉴" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/pwa/apple-touch-icon.png" />
   <link rel="icon" href="./app.ico" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -607,5 +615,18 @@
 
   <script src="./data.js"></script>
   <script src="./app.js"></script>
+  <script>
+    // PWA 离线缓存（只注册于网页版；原生 APK 内不使用 Service Worker）
+    (function () {
+      if (!('serviceWorker' in navigator)) return;
+      if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) return;
+      if (!/^https:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (err) {
+          console.warn('离线缓存注册失败（不影响在线使用）：', err);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

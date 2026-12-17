@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GLORIA彩带</string>
+    <string name="title_activity_main">GLORIA彩带</string>
+    <string name="package_name">com.gem.iamgloria.confetti</string>
+    <string name="custom_url_scheme">com.gem.iamgloria.confetti</string>
+</resources>

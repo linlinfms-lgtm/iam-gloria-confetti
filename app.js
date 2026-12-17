@@ -180,9 +180,15 @@
 
   let diskSyncTimer = null;
 
+  // 只有桌面端用 serve.js 起的本机网页才去读写硬盘备份；
+  // 原生 APK 的 WebView 地址也是 https://localhost，不能把它误判成本地开发服务器。
+  function isDesktopLocalDevServer() {
+    if (isNativeAndroidApp()) return false;
+    return window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+  }
+
   function syncBackupToLocalDisk(payload) {
-    const isLocalDev = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
-    if (!isLocalDev) return;
+    if (!isDesktopLocalDevServer()) return;
     if (diskSyncTimer) clearTimeout(diskSyncTimer);
     diskSyncTimer = setTimeout(() => {
       fetch('/api/backup', {
@@ -194,8 +200,7 @@
   }
 
   async function tryRestoreFromLocalDisk() {
-    const isLocalDev = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
-    if (!isLocalDev) return;
+    if (!isDesktopLocalDevServer()) return;
     if (Object.keys(state.records).length > 0 || state.customItems.length > 0) {
       // 已有本地数据，启动时自动静默同步一份到项目硬盘 my-collection-backup.json
       syncBackupToLocalDisk({
@@ -1362,7 +1367,45 @@
     } catch (_) {}
   }
 
-  function exportJsonBackup() {
+  function isNativeAndroidApp() {
+    return Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+  }
+
+  async function saveOrShareNativeFile({ fileName, data, encoding, shareTitle, shareText }) {
+    const plugins = window.Capacitor && window.Capacitor.Plugins;
+    if (!plugins || !plugins.Filesystem) return false;
+    try {
+      // 写入应用缓存目录并通过安卓系统 Share Sheet 调起保存/微信/小红书分享
+      const writeOpts = {
+        path: fileName,
+        data,
+        directory: 'CACHE',
+      };
+      if (encoding) writeOpts.encoding = encoding;
+      const res = await plugins.Filesystem.writeFile(writeOpts);
+      if (plugins.Share && res && res.uri) {
+        await plugins.Share.share({
+          title: shareTitle || fileName,
+          text: shareText || '',
+          // Share 插件在 Android 上只把 files 数组里的 file:// URI 作为附件发送；
+          // 把 file:// URI 放进 url 字段只会被当成纯文本分享，接收方拿不到文件。
+          files: [res.uri],
+          dialogTitle: shareTitle || '保存或分享文件',
+        });
+        return true;
+      }
+      return Boolean(res && res.uri);
+    } catch (err) {
+      // 用户主动取消分享面板不算错误
+      if (err && String(err.message || err).toLowerCase().includes('cancel')) {
+        return true;
+      }
+      console.warn('Native file share failed:', err);
+      return false;
+    }
+  }
+
+  async function exportJsonBackup() {
     const payload = {
       app: 'GEM-IAMGLORIA-CONFETTI',
       version: 1,
@@ -1370,12 +1413,29 @@
       records: state.records,
       customItems: state.customItems,
     };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
+    const jsonStr = JSON.stringify(payload, null, 2);
     const dateStr = new Date().toISOString().slice(0, 10);
+    const fileName = `gem-gloria-confetti-${dateStr}.json`;
+
+    if (isNativeAndroidApp()) {
+      const ok = await saveOrShareNativeFile({
+        fileName,
+        data: jsonStr,
+        encoding: 'utf8',
+        shareTitle: '导出彩带收集 JSON 备份',
+        shareText: 'I AM GLORIA 巡演彩带收集备份文件',
+      });
+      if (ok) {
+        showToast('已生成备份文件，可在系统面板保存或发给微信留存');
+        return;
+      }
+    }
+
+    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `gem-gloria-confetti-${dateStr}.json`;
+    a.download = fileName;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -2101,16 +2161,32 @@
     }
   }
 
-  function downloadPosterPng() {
+  async function downloadPosterPng() {
     if (!lastPosterDataUrl) {
       openCleanShotOverlay();
       showToast('已打开纯净全屏截图模式，可直接截屏保存');
       return;
     }
     const dateStr = new Date().toISOString().slice(0, 10);
+    const fileName = `IAMGLORIA-彩带图鉴-${dateStr}.png`;
+
+    if (isNativeAndroidApp()) {
+      const base64Data = lastPosterDataUrl.replace(/^data:image\/\w+;base64,/, '');
+      const ok = await saveOrShareNativeFile({
+        fileName,
+        data: base64Data,
+        shareTitle: '保存或分享高清彩带图鉴',
+        shareText: '我的邓紫棋《I AM GLORIA》巡演彩带收集图鉴',
+      });
+      if (ok) {
+        showToast('已调起系统分享/保存面板');
+        return;
+      }
+    }
+
     const a = document.createElement('a');
     a.href = lastPosterDataUrl;
-    a.download = `IAMGLORIA-彩带图鉴-${dateStr}.png`;
+    a.download = fileName;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -2121,6 +2197,10 @@
     if (!lastPosterCanvas || !lastPosterDataUrl) {
       openCleanShotOverlay();
       showToast('请使用纯净全屏模式截屏保存');
+      return;
+    }
+    if (isNativeAndroidApp()) {
+      await downloadPosterPng();
       return;
     }
     try {

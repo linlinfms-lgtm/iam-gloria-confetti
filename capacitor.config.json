@@ -1,0 +1,8 @@
+{
+  "appId": "com.gem.iamgloria.confetti",
+  "appName": "GLORIA彩带",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#F3F6FB"
+  }
+}

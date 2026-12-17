@@ -1,0 +1,23 @@
+{
+  "name": "iam-gloria-confetti",
+  "version": "1.0.0",
+  "description": "邓紫棋《I AM GLORIA》世界巡演彩带收集管理图鉴（Web + Android Capacitor）",
+  "private": true,
+  "scripts": {
+    "sync:www": "node scripts/sync-www.mjs",
+    "pwa:icons": "node scripts/generate-pwa-icons.mjs",
+    "android:add": "npm run sync:www && npx cap add android",
+    "android:sync": "npm run sync:www && npx cap sync android",
+    "android:assets": "node scripts/generate-android-assets.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "^6.0.2",
+    "@capacitor/share": "^6.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
